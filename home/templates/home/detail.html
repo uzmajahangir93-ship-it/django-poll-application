@@ -1,0 +1,77 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Poll Choices</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #0875c9;
+        }
+
+        .choice {
+            padding: 12px;
+            background: #eaf3ff;
+            margin: 10px;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #0875c9;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ question.question_text }}</h1>
+
+    <form action="{% url 'vote' question.id %}" method="post">
+
+        {% csrf_token %}
+
+        {% for choice in question.choice_set.all %}
+
+            <div class="choice">
+                <input type="radio"
+                       name="choice"
+                       value="{{ choice.id }}"
+                       required>
+
+                {{ choice.choice_text }}
+            </div>
+
+        {% endfor %}
+
+        <button type="submit">Vote</button>
+
+    </form>
+
+    <p><a href="/">Back to Home</a></p>
+
+</div>
+
+</body>
+</html>

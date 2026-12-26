@@ -1,0 +1,67 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Poll Results</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #0875c9;
+        }
+
+        .result {
+            background: #eaf3ff;
+            padding: 15px;
+            margin: 12px;
+            border-radius: 8px;
+        }
+
+        a {
+            display: inline-block;
+            background: #0875c9;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Poll Results</h1>
+
+    <h2>{{ question.question_text }}</h2>
+
+    {% for choice in question.choice_set.all %}
+
+        <div class="result">
+            <h3>{{ choice.choice_text }}</h3>
+            <p>Total Votes: {{ choice.votes }}</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>
